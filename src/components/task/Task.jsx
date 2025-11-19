@@ -1,7 +1,7 @@
 import React from "react";
 import { ScaleLoader } from "react-spinners";
 
-const Task = ({ task, DeleteTask, DeleteLoading ,leftTask}) => {
+const Task = ({ task, DeleteTask, DeleteLoading ,leftTask,deletetId}) => {
   return (
     <>
       <li className="flex justify-between items-center">
@@ -12,7 +12,7 @@ const Task = ({ task, DeleteTask, DeleteLoading ,leftTask}) => {
             onClick={() => DeleteTask(task.id)}
             className="cursor-pointer hover:bg-red-400 transition-all duration-300 bg-red-500 px-4 py-1 rounded-[10px] text-white capitalize"
           >
-            {DeleteLoading ? (
+            {DeleteLoading && deletetId == task.id ? (
               <ScaleLoader color="#fff" height={21} width={3} />
             ) : (
               "delete"

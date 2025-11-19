@@ -14,6 +14,7 @@ function ToDo() {
   const [taskLoading, setTaskLoading] = useState(false);
   const [DeleteLoading, setDeleteLoading] = useState(false);
   const [currentId, setCurrentId] = useState("");
+  const [deletetId, setDeleteId] = useState("");
   // controll input=======================================================
   function controlledInput() {
     setTask(event.target.value);
@@ -41,7 +42,6 @@ function ToDo() {
       update();
     } else {
       addTask();
-      setTask("")
     }
   }
   // get all tasks========================================================
@@ -62,6 +62,7 @@ function ToDo() {
   // delete task============================================================
   async function DeleteTask(id) {
     setDeleteLoading(true);
+    setDeleteId(id)
     const { error } = await supabase.from("tasks").delete().eq("id", id);
 
     if (error) {
@@ -79,7 +80,8 @@ function ToDo() {
   }
   // update==========================
   async function update() {
-    const { error} = await supabase
+    setIsloading(true);
+    const { error } = await supabase
       .from("tasks")
       .update({ task: task })
       .eq("id", currentId)
@@ -87,10 +89,11 @@ function ToDo() {
     if (error) {
       toast.error(error.message);
     } else {
-      getTasks()
-      setTask("")
-      setCurrentId("")
+      getTasks();
+      setTask("");
+      setCurrentId("");
     }
+    setIsloading(false);
   }
   return (
     <>
@@ -139,6 +142,7 @@ function ToDo() {
                     tasks.map((task) => (
                       <Task
                         key={task.id}
+                        deletetId={deletetId}
                         task={task}
                         DeleteTask={DeleteTask}
                         DeleteLoading={DeleteLoading}
